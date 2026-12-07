@@ -182,13 +182,14 @@
     experience.hidden = true;
     if (warkoPage) warkoPage.hidden = true;
     portfolio.hidden = false;
-    window.scrollTo(0, 0);
     updateHeroWalkerVisibility();
     const heading = portfolio.querySelector("h1");
     if (heading) {
       heading.setAttribute("tabindex", "-1");
-      heading.focus();
+      heading.focus({ preventScroll: true });
     }
+    // Garante que a experiência comece no topo do portfólio, antes de Projetos.
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }
 
   function openWarko() {
