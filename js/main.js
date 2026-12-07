@@ -597,13 +597,14 @@
       const sitterSequences = [
         ["Vem me conhecer, clica em baixo 👇", "Em mim não 🤡"],
         ["Projeto não 😤... Eu sou o warko", "O dinossauro fodastico 🦖", "Eu sou tão importante que tenho um pedaço do site só pra mim 😌"],
-        ["Cê vai querer ver meu shape 😏", "Item mítico desbloqueado 🦖 warko"],
-        ["Clica em baixo vaiii 🙏", "Clica aí 😏 é de graça"]
+        ["Clica em baixo vaiii 🙏", "Cê vai querer ver meu shape 😏", "Clica aí 😏 é de graça"]
       ];
+      // Solos entre as sequências, no estilo do Rawr.
+      const sitterSolos = ["Rawr 🦖", "Item mítico desbloqueado 🦖 warko"];
       const sitterPlaylist = [];
       sitterSequences.forEach((seq, i) => {
         sitterPlaylist.push(...seq);
-        if (i < sitterSequences.length - 1) sitterPlaylist.push("Rawr 🦖");
+        if (i < sitterSequences.length - 1) sitterPlaylist.push(sitterSolos[i % sitterSolos.length]);
       });
       const sitterBubble = document.querySelector("[data-warko-sitter-bubble]");
       let sitterPhraseIndex = 0;
