@@ -1085,8 +1085,9 @@
   background: #050505;
   color: #f8f8fa;
   cursor: pointer;
-  font: 700 .82rem inherit;
   font-family: inherit;
+  font-size: .82rem;
+  font-weight: 700;
   letter-spacing: .02em;
   transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
