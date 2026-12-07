@@ -802,17 +802,17 @@ h1 span {
 .onred-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .onred-hero>*:not(.onred-bg){position:relative;z-index:1}
 @keyframes bg-drift{from{transform:translate(0,0) rotate(0deg)}to{transform:translate(26px,-34px) rotate(70deg)}}
-.bg-saw{position:absolute;width:58px;height:58px;left:82%;top:2%;opacity:.4;animation:bg-drift 18s ease-in-out -6s infinite alternate}
-.bg-saw svg{width:100%;height:100%;display:block;animation:boss-spin 9s linear infinite}
-.bg-ball-x{position:absolute;left:0;top:0;animation:pong-x 9s linear infinite alternate}
-.bg-ball-y{display:block;animation:pong-y 7s linear infinite alternate}
+.bg-saw{position:absolute;width:58px;height:58px;left:82%;top:2%;opacity:.4;animation:bg-drift 10s ease-in-out -6s infinite alternate}
+.bg-saw svg{width:100%;height:100%;display:block;animation:boss-spin 5s linear infinite}
+.bg-ball-x{position:absolute;left:0;top:0;animation:pong-x 6s linear infinite alternate}
+.bg-ball-y{display:block;animation:pong-y 5s linear infinite alternate}
 .bg-ball{display:block;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff 0 8%,#ff8a8a 22%,#ed4545 48%,#8f1010 100%);box-shadow:0 0 22px rgba(237,69,69,.75)}
 @keyframes pong-x{from{transform:translateX(8px)}to{transform:translateX(300px)}}
-@keyframes pong-y{from{transform:translateY(60px)}to{transform:translateY(900px)}}
+@keyframes pong-y{from{transform:translateY(40px)}to{transform:translateY(240px)}}
 
-.bg-hex{position:absolute;width:72px;height:72px;left:6%;top:52%;opacity:.5;animation:bg-drift 15s ease-in-out -3s infinite alternate}
-.bg-hex svg{width:100%;height:100%;display:block;animation:hex-spin 22s linear infinite}
+.bg-hex{position:absolute;width:72px;height:72px;left:2%;top:18%;opacity:.5;animation:bg-drift 12s ease-in-out -3s infinite alternate}
+.bg-hex svg{width:100%;height:100%;display:block;animation:hex-spin 14s linear infinite}
 @keyframes hex-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-.bg-ball-x2{position:absolute;left:0;top:0;animation:pong-x 12s linear infinite alternate-reverse}
-.bg-ball-y2{display:block;animation:pong-y 9s linear infinite alternate-reverse}
+.bg-ball-x2{position:absolute;left:0;top:0;animation:pong-x 8s linear infinite alternate-reverse}
+.bg-ball-y2{display:block;animation:pong-y 7s linear infinite alternate-reverse}
 .bg-ball.small{width:14px;height:14px;box-shadow:0 0 14px rgba(237,69,69,.6)}
