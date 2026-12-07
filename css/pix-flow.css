@@ -497,6 +497,9 @@
   .pix-screen[data-pix-screen="intro"] .pix-button {
     width: min(100%, 320px);
   }
+  .pix-screen[data-pix-screen="intro"] .pix-skip-button {
+    width: min(100%, 320px);
+  }
 }
 
 
@@ -1076,25 +1079,30 @@
 /* Botão opcional para sair da experiência e sua confirmação temática */
 .pix-skip-button {
   display: block;
-  width: min(100%, 230px);
-  min-height: 46px;
+  width: fit-content;
+  min-width: 190px;
+  min-height: 54px;
   margin: 12px auto 0;
-  padding: 12px 20px;
+  padding: 15px 25px;
   border: 1px solid #29292e;
   border-radius: 9px;
   background: #050505;
   color: #f8f8fa;
   cursor: pointer;
   font-family: inherit;
-  font-size: .82rem;
+  font-size: .92rem;
   font-weight: 700;
   letter-spacing: .02em;
+  -webkit-tap-highlight-color: transparent;
   transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 .pix-skip-button:hover {
   transform: translateY(-1px);
   border-color: #55555d;
   background: #171717;
+}
+.pix-skip-button:focus {
+  outline: none;
 }
 .pix-skip-button:focus-visible,
 .pix-confirmation-dialog button:focus-visible {
