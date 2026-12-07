@@ -41,6 +41,7 @@
   const experience = document.querySelector(".pix-page");
   const portfolio = document.getElementById("portfolio");
   const warkoPage = document.getElementById("warko");
+  const onredPage = document.getElementById("onred");
   const warkoWalker = document.querySelector("[data-warko-walker]");
   const warkoBubble = document.querySelector("[data-warko-bubble]");
   let sitterActive = false;
@@ -183,6 +184,7 @@
     impactTimer = null;
     experience.hidden = true;
     if (warkoPage) warkoPage.hidden = true;
+    if (onredPage) onredPage.hidden = true;
     portfolio.hidden = false;
     updateHeroWalkerVisibility();
     if (syncWarkoSitter) syncWarkoSitter();
@@ -205,6 +207,7 @@
     impactTimer = null;
     experience.hidden = true;
     portfolio.hidden = true;
+    if (onredPage) onredPage.hidden = true;
     warkoPage.hidden = false;
     const heroVideo = document.querySelector("[data-warko-hero-video]");
     if (heroVideo) { heroVideo.currentTime = 0; heroVideo.play().catch(() => {}); }
@@ -218,11 +221,36 @@
     }
   }
 
+  // Aba ON RED (em Projetos): igual à aba do mascote — esconde a
+  // experiência e o portfólio e mostra a página de apresentação do jogo.
+  function openOnRed() {
+    if (!experience || !portfolio || !onredPage) return;
+    if (processingTimer !== null) window.clearTimeout(processingTimer);
+    if (impactTimer !== null) window.clearTimeout(impactTimer);
+    if (jokeRevealTimer !== null) window.clearTimeout(jokeRevealTimer);
+    processingTimer = null;
+    jokeRevealTimer = null;
+    impactTimer = null;
+    experience.hidden = true;
+    portfolio.hidden = true;
+    if (warkoPage) warkoPage.hidden = true;
+    onredPage.hidden = false;
+    window.scrollTo(0, 0);
+    updateHeroWalkerVisibility();
+    if (syncWarkoSitter) syncWarkoSitter();
+    const heading = onredPage.querySelector("h1");
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus();
+    }
+  }
+
   // Na aba do mascote o mini warko some enquanto o video do heroi esta
   // visivel (topo da pagina) e volta quando a pessoa desce a pagina.
   function updateHeroWalkerVisibility() {
     if (!warkoWalker || !warkoPage) return;
     if (sitterActive) { warkoWalker.style.display = "none"; return; }
+    if (onredPage && !onredPage.hidden) { warkoWalker.style.display = "none"; return; }
     if (warkoPage.hidden) { warkoWalker.style.display = ""; return; }
     const heroVideo = document.querySelector("[data-warko-hero-video]");
     const heroBottom = heroVideo ? heroVideo.getBoundingClientRect().bottom : 400;
@@ -332,6 +360,7 @@
     journeyButton.addEventListener("click", () => showScreen("journey"));
     copyButton.addEventListener("click", copyPixKey);
     document.querySelectorAll("[data-open-warko]").forEach((button) => button.addEventListener("click", openWarko));
+    document.querySelectorAll("[data-open-onred]").forEach((button) => button.addEventListener("click", openOnRed));
     const heroVideo = document.querySelector("[data-warko-hero-video]");
     if (heroVideo) {
       heroVideo.addEventListener("click", () => { heroVideo.currentTime = 0; heroVideo.play().catch(() => {}); });
