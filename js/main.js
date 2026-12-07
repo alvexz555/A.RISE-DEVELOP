@@ -536,17 +536,15 @@
       };
       const moveSitter = () => {
         if (!sitter.hidden) {
-          const t = sitterVideo ? sitterVideo.currentTime || 0 : 0;
-          const dur = (sitterVideo && sitterVideo.duration) || 6.5;
-          // Chama no fim/início do loop pra mascarar a troca de pose.
-          let loopOpacity = 1;
-          let loopFlame = 0;
-          if (t > dur - 0.6) { loopOpacity = Math.max(0, 1 - (t - (dur - 0.6)) / 0.6); loopFlame = Math.min(1, (t - (dur - 0.6)) / 0.6); }
-          else if (t < 0.6) { loopOpacity = Math.min(1, t / 0.6); loopFlame = Math.max(0, 1 - t / 0.6); }
+          const dur = (sitterVideo && sitterVideo.duration) || 2.2;
+          // Loop contínuo e sem corte visível: o trecho começa e termina
+          // na mesma pose (pernas no mesmo ponto do balanço), então ele
+          // balança pra sempre sem reiniciar. O fogo é só pro teleporte
+          // (sumir do card / voltar pra baixo), nunca no loop.
           sitterFade += (sitterTarget - sitterFade) * 0.12;
-          if (sitterCanvas) sitterCanvas.style.opacity = String(Math.max(0, loopOpacity * sitterFade));
+          if (sitterCanvas) sitterCanvas.style.opacity = String(Math.max(0, sitterFade));
           if (sitterFlame) {
-            sitterFlame.style.opacity = String(Math.max(loopFlame, 1 - sitterFade));
+            sitterFlame.style.opacity = String(1 - sitterFade);
             sitterFlame.style.transform = "translateX(-50%) scale(" + (1 + (1 - sitterFade) * 0.6) + ")";
           }
           drawSitter();
