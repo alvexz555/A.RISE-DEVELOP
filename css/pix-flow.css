@@ -1150,8 +1150,8 @@
   font-weight: 750;
   text-transform: uppercase;
 }
-.pix-confirmation-yes { background: var(--pix-red); border-color: var(--pix-red) !important; color: #fff; }
-.pix-confirmation-no { background: #050505; color: #f8f8fa; }
+.pix-confirmation-yes { background: #050505; border-color: var(--pix-border) !important; color: #f8f8fa; }
+.pix-confirmation-no { background: var(--pix-red); border-color: var(--pix-red) !important; color: #fff; }
 .pix-confirmation-actions button:hover { filter: brightness(1.12); }
 @media (max-width: 420px) {
   .pix-confirmation-actions { flex-direction: column; }
