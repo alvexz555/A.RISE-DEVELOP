@@ -718,16 +718,16 @@ h1 span {
 .onred-page h2 span,.onred-page h3 span{color:#ed4545}
 .onred-page p{color:#d8d8dc}
 .onred-eyebrow{color:#ed4545}
-.onred-hero{position:relative;overflow:hidden;text-align:left;padding-top:56px}
+.onred-hero{position:relative;overflow:hidden;text-align:center;padding-top:56px}
 .onred-hero h1{font-size:clamp(72px,22vw,160px);line-height:.9;letter-spacing:-.04em;margin:8px 0 4px}
 .onred-hero h1 span{color:#ed4545;text-shadow:0 0 32px rgba(237,69,69,.55)}
 .onred-tagline{font-family:"Courier New",monospace;font-size:15px;letter-spacing:.35em;color:#fff;margin:10px 0 16px}
-.onred-intro{max-width:560px;font-size:17px;line-height:1.6}
+.onred-intro{max-width:560px;font-size:17px;line-height:1.6;margin-left:auto;margin-right:auto}
 .onred-cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:24px 0}
 .onred-play{display:inline-block;background:#ed4545;color:#fff;font-weight:800;padding:14px 22px;border-radius:8px;text-decoration:none}
 .onred-play:hover{background:#ff5252}
 .onred-ghost{color:#a9eaff;font-weight:700;text-decoration:none;border-bottom:1px solid #58bfff;padding-bottom:2px}
-.onred-meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin:28px 0 8px;border-top:1px solid #1c1c1f;padding-top:20px}
+.onred-meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin:28px 0 8px;background:#0e1626;border:1px solid #24406b;border-radius:10px;padding:16px 20px;text-align:left}
 .onred-meta div{margin:0}
 .onred-meta dt{font-family:"Courier New",monospace;font-size:11px;letter-spacing:.2em;color:#77777e}
 .onred-meta dd{margin:4px 0 0;font-weight:800;font-size:14px;color:#fff}
@@ -737,7 +737,7 @@ h1 span {
 .onred-float.sq3{top:64%;right:8%;width:20px;height:20px;opacity:.3;animation-delay:-4s}
 .onred-float.sq4{top:8%;right:40%;width:7px;height:7px;animation-delay:-1s}
 @keyframes onred-float{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(-18px) rotate(24deg)}}
-.onred-section{padding:48px 20px;max-width:720px;margin:0 auto;border-top:1px solid #1c1c1f}
+.onred-section{padding:32px 20px;max-width:720px;margin:16px auto;background:#0b1220;border:1px solid #1e3a5f;border-radius:14px;scroll-margin-top:16px}
 .onred-section h2{font-size:clamp(30px,8vw,44px);line-height:1.05;margin:8px 0 16px}
 .onred-section p{font-size:16px;line-height:1.65}
 .onred-quote{font-size:20px;font-weight:800;color:#fff;border-left:3px solid #ed4545;padding-left:16px;margin:24px 0}
@@ -746,12 +746,12 @@ h1 span {
 .onred-sub{font-size:19px;margin:28px 0 8px}
 .onred-phase-num{font-family:"Courier New",monospace;font-size:12px;letter-spacing:.25em;color:#ed4545;margin:0 0 6px}
 .onred-phases{display:grid;gap:12px;margin:24px 0}
-.onred-phases article{border:1px solid #26262a;border-radius:12px;padding:18px}
+.onred-phases article{border:1px solid #24406b;border-radius:12px;padding:18px}
 .onred-phases h3{margin:0 0 6px;font-size:20px}
 .onred-ending{margin:16px 0;padding-left:22px}
 .onred-ending li{margin:8px 0;line-height:1.6;color:#d8d8dc}
 .onred-bosses{display:grid;gap:16px;margin-top:24px}
-.onred-boss{border:1px solid #26262a;border-radius:14px;padding:20px;background:#0a0a0c}
+.onred-boss{border:1px solid #24406b;border-radius:14px;padding:20px;background:#0e1626}
 .onred-boss h3{margin:0 0 8px;font-size:22px;letter-spacing:.04em}
 .onred-boss-note{font-size:14px;color:#a5a5aa}
 .onred-stats{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
@@ -770,10 +770,10 @@ h1 span {
 .boss-orb.o4{left:0;top:50%;margin-top:-6px}
 @keyframes boss-spin{to{transform:rotate(360deg)}}
 .onred-grid{display:grid;gap:12px;margin-top:20px}
-.onred-grid article{border:1px solid #26262a;border-radius:12px;padding:18px;background:#0a0a0c}
+.onred-grid article{border:1px solid #24406b;border-radius:12px;padding:18px;background:#0e1626}
 .onred-grid h3{margin:0 0 6px;font-size:16px;letter-spacing:.06em}
 .onred-steps{list-style:none;margin:20px 0;padding:0;display:grid;gap:12px}
-.onred-steps li{border:1px solid #26262a;border-left:3px solid #ed4545;border-radius:10px;padding:16px}
+.onred-steps li{border:1px solid #24406b;border-left:3px solid #ed4545;border-radius:10px;padding:16px}
 .onred-steps strong{display:block;font-size:16px;letter-spacing:.06em;color:#fff;margin-bottom:4px}
 .onred-steps span{color:#d8d8dc;line-height:1.6}
 .onred-secrets{list-style:none;margin:20px 0;padding:0}
@@ -799,3 +799,12 @@ h1 span {
 @media (prefers-reduced-motion: reduce){
   .onred-float,.boss-sq,.boss-saw-svg,.boss-orbit{animation:none}
 }
+
+.onred-question{font-weight:900;letter-spacing:.14em;color:#fff;margin:20px 0 4px}
+.onred-menu{display:grid;gap:10px;margin:24px 0 8px;text-align:center}
+.onred-menu-btn{display:flex;justify-content:center;align-items:center;gap:10px;background:#0e1626;border:1px solid #24406b;border-radius:10px;color:#fff;font-weight:800;letter-spacing:.12em;text-decoration:none;text-transform:uppercase;padding:16px 20px;font-size:15px;cursor:pointer;width:100%}
+.onred-menu-btn:hover,.onred-menu-btn:active{border-color:#58bfff}
+.onred-menu-btn--active{border-color:#3b82f6;box-shadow:0 0 0 1px #3b82f6,0 0 24px rgba(59,130,246,.35)}
+.onred-menu-btn--active span{color:#58bfff;font-size:20px;line-height:1}
+.onred-menu-foot{display:flex;justify-content:space-between;font-family:"Courier New",monospace;font-size:11px;letter-spacing:.2em;color:#77777e;margin:10px 0 0}
+.onred-back{margin-top:8px}
