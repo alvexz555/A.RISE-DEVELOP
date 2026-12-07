@@ -26,7 +26,20 @@
         <h1 id="pix-intro-title">Você foi<br><span>selecionado.</span></h1>
         <p class="pix-description">Existe algo que queremos mostrar para você.</p>
         <button class="pix-button" type="button" data-pix-start>Descobrir <span aria-hidden="true">→</span></button>
+        <button class="pix-skip-button" type="button" data-pix-skip>Prefiro não ver</button>
       </section>
+
+      <div class="pix-confirmation-overlay" data-pix-confirmation hidden>
+        <section class="pix-confirmation-dialog" role="dialog" aria-modal="true" aria-labelledby="pix-confirmation-title" aria-describedby="pix-confirmation-description">
+          <span class="pix-eyebrow">SÓ CONFIRMANDO</span>
+          <h2 id="pix-confirmation-title">Você tem certeza de que deseja pular o <span>PIX DO DESTINO</span>?</h2>
+          <p id="pix-confirmation-description">Essa experiência foi preparada especialmente para você.</p>
+          <div class="pix-confirmation-actions">
+            <button class="pix-confirmation-yes" type="button" data-pix-skip-confirm>Sim</button>
+            <button class="pix-confirmation-no" type="button" data-pix-skip-cancel>Não</button>
+          </div>
+        </section>
+      </div>
 
       <section class="pix-screen pix-processing-screen" data-pix-screen="processing" aria-labelledby="pix-processing-title" aria-hidden="true" hidden>
         <span class="pix-eyebrow">ISSO PODE LEVAR ALGUNS INSTANTES</span>
