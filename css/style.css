@@ -712,7 +712,7 @@ h1 span {
 
 /* ON RED — página de apresentação (aba em Projetos). Visual do jogo:
    preto, quadrados vermelhos, azul do hexágono — não o do site A.RISE. */
-.onred-page{background:#000;color:#f5f5f5}
+.onred-page{background:#070d18;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2756%27%20height%3D%27100%27%20viewBox%3D%270%200%2056%20100%27%3E%3Cpath%20d%3D%27M28%2066L0%2050L0%2016L28%200L56%2016L56%2050L28%2066L28%20100%27%20fill%3D%27none%27%20stroke%3D%27%2358bfff%27%20stroke-opacity%3D%270.22%27%2F%3E%3Cpath%20d%3D%27M28%200L28%2034L0%2050L0%2084L28%20100L56%2084L56%2050L28%2034%27%20fill%3D%27none%27%20stroke%3D%27%2358bfff%27%20stroke-opacity%3D%270.22%27%2F%3E%3C%2Fsvg%3E");background-size:56px 100px;color:#f5f5f5}
 .onred-page .header-label{color:#58bfff}
 .onred-page h1,.onred-page h2,.onred-page h3{color:#fff}
 .onred-page h2 span,.onred-page h3 span{color:#58bfff}
@@ -722,17 +722,11 @@ h1 span {
 .onred-hero h1{font-size:clamp(72px,22vw,160px);line-height:.9;letter-spacing:-.04em;margin:8px 0 4px}
 .onred-hero h1 span{color:#ed4545;text-shadow:0 0 32px rgba(237,69,69,.55)}
 .onred-tagline{font-family:"Courier New",monospace;font-size:15px;letter-spacing:.35em;color:#fff;margin:10px 0 16px}
-.onred-intro{max-width:560px;font-size:17px;line-height:1.6;margin-left:auto;margin-right:auto}
+.onred-intro{max-width:560px;font-size:15px;line-height:1.5;margin-left:auto;margin-right:auto}
 .onred-meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin:28px 0 8px;background:#0e1626;border:1px solid #24406b;border-radius:10px;padding:16px 20px;text-align:left}
 .onred-meta div{margin:0}
 .onred-meta dt{font-family:"Courier New",monospace;font-size:11px;letter-spacing:.2em;color:#77777e}
 .onred-meta dd{margin:4px 0 0;font-weight:800;font-size:14px;color:#fff}
-.onred-float{position:absolute;width:14px;height:14px;background:#ed4545;opacity:.55;animation:onred-float 7s ease-in-out infinite alternate}
-.onred-float.sq1{top:12%;right:12%;animation-delay:0s}
-.onred-float.sq2{top:30%;right:26%;width:9px;height:9px;background:#58bfff;animation-delay:-2s}
-.onred-float.sq3{top:64%;right:8%;width:20px;height:20px;opacity:.3;animation-delay:-4s}
-.onred-float.sq4{top:8%;right:40%;width:7px;height:7px;animation-delay:-1s}
-@keyframes onred-float{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(-18px) rotate(24deg)}}
 .onred-section{padding:32px 20px;max-width:720px;margin:16px auto;background:#0b1220;border:1px solid #1e3a5f;border-radius:14px;scroll-margin-top:16px}
 .onred-section h2{font-size:clamp(30px,8vw,44px);line-height:1.05;margin:8px 0 16px}
 .onred-section p{font-size:16px;line-height:1.65}
@@ -792,11 +786,10 @@ h1 span {
   .onred-steps{grid-template-columns:repeat(3,1fr)}
 }
 @media (prefers-reduced-motion: reduce){
-  .onred-float,.boss-sq,.boss-saw-svg,.boss-orbit{animation:none}
-}
+  }
 
 .onred-question{font-weight:900;letter-spacing:.14em;color:#fff;margin:20px 0 4px}
-.onred-menu{display:grid;gap:10px;margin:24px 0 8px;text-align:center}
+.onred-menu{display:grid;gap:10px;margin:24px 0 8px;text-align:center;width:100%}
 .onred-menu-btn{display:flex;justify-content:center;align-items:center;gap:10px;background:#0e1626;border:1px solid #24406b;border-radius:10px;color:#fff;font-weight:800;letter-spacing:.12em;text-decoration:none;text-transform:uppercase;padding:16px 20px;font-size:15px;cursor:pointer;width:100%}
 .onred-menu-btn:hover,.onred-menu-btn:active{border-color:#58bfff}
 .onred-menu-btn--active{border-color:#3b82f6;box-shadow:0 0 0 1px #3b82f6,0 0 24px rgba(59,130,246,.35)}
@@ -805,3 +798,18 @@ h1 span {
 .onred-back{margin-top:8px}
 
 .onred-credits{font-size:13px;color:#a5a5aa;line-height:1.6;margin:20px 0 0}
+
+.onred-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.onred-hero>*:not(.onred-bg){position:relative;z-index:1}
+.bg-square{position:absolute;background:#ed4545;opacity:.45;animation:bg-drift 11s ease-in-out infinite alternate}
+.bg-square.s1{width:14px;height:14px;left:8%;top:16%}
+.bg-square.s2{width:9px;height:9px;left:82%;top:38%;background:#58bfff;animation-duration:14s;animation-delay:-4s}
+.bg-square.s3{width:18px;height:18px;left:68%;top:72%;opacity:.3;animation-duration:17s;animation-delay:-8s}
+@keyframes bg-drift{from{transform:translate(0,0) rotate(0deg)}to{transform:translate(26px,-34px) rotate(70deg)}}
+.bg-saw{position:absolute;width:58px;height:58px;left:82%;top:2%;opacity:.4;animation:bg-drift 18s ease-in-out -6s infinite alternate}
+.bg-saw svg{width:100%;height:100%;display:block;animation:boss-spin 9s linear infinite}
+.bg-ball-x{position:absolute;left:0;top:0;animation:pong-x 9s linear infinite alternate}
+.bg-ball-y{display:block;animation:pong-y 7s linear infinite alternate}
+.bg-ball{display:block;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff 0 8%,#ff8a8a 22%,#ed4545 48%,#8f1010 100%);box-shadow:0 0 22px rgba(237,69,69,.75)}
+@keyframes pong-x{from{transform:translateX(8px)}to{transform:translateX(300px)}}
+@keyframes pong-y{from{transform:translateY(60px)}to{transform:translateY(900px)}}
