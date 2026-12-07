@@ -517,50 +517,26 @@
     // do card balançando as pernas enquanto o card está visível. Quando
     // a pessoa rola e passa do card, ele some em chamas (teleporte) e o
     // mini warko volta a aparecer no lugar de sempre, embaixo, também
-    // em chamas. O vídeo tem fundo preto e vira transparência de verdade
-    // no canvas, igual ao mini warko — sem fundo, sem estragar a página.
+    // em chamas. Não é vídeo: é um boneco de 3 camadas (corpo + 2 pernas)
+    // com fundo transparente de verdade, e as pernas balançam em CSS
+    // pra sempre — sem corte, sem reinício, sem parecer vídeo.
     const sitter = document.querySelector("[data-warko-sitter]");
     const sitterSection = document.querySelector(".portfolio-warko");
     if (sitter && sitterSection) {
-      const sitterVideo = document.querySelector("[data-warko-sitter-video]");
-      const sitterCanvas = document.querySelector("[data-warko-sitter-canvas]");
       const sitterFlame = document.querySelector("[data-warko-sitter-flame]");
-      const sitterCtx = sitterCanvas ? sitterCanvas.getContext("2d", { willReadFrequently: true }) : null;
       let sitterFade = 0;
       let sitterTarget = 0;
-      const drawSitter = () => {
-        if (!sitterVideo || !sitterCtx || sitterVideo.readyState < 2) return;
-        sitterCtx.drawImage(sitterVideo, 0, 0, sitterCanvas.width, sitterCanvas.height);
-        const frame = sitterCtx.getImageData(0, 0, sitterCanvas.width, sitterCanvas.height);
-        const sitterData = frame.data;
-        for (let i = 0; i < sitterData.length; i += 4) {
-          const m = Math.max(sitterData[i], sitterData[i + 1], sitterData[i + 2]);
-          if (m < 28) sitterData[i + 3] = 0;
-          else if (m < 65) sitterData[i + 3] = Math.round((m - 28) / 37 * 255);
-        }
-        sitterCtx.putImageData(frame, 0, 0);
-      };
+      // Só o fade do teleporte: as pernas balançam sozinhas em CSS.
       const moveSitter = () => {
         if (!sitter.hidden) {
-          const dur = (sitterVideo && sitterVideo.duration) || 2.2;
-          // Loop contínuo e sem corte visível: o trecho começa e termina
-          // na mesma pose (pernas no mesmo ponto do balanço), então ele
-          // balança pra sempre sem reiniciar. O fogo é só pro teleporte
-          // (sumir do card / voltar pra baixo), nunca no loop.
           sitterFade += (sitterTarget - sitterFade) * 0.12;
-          if (sitterCanvas) sitterCanvas.style.opacity = String(Math.max(0, sitterFade));
+          sitter.style.opacity = String(Math.max(0, sitterFade));
           if (sitterFlame) {
             sitterFlame.style.opacity = String(1 - sitterFade);
             sitterFlame.style.transform = "translateX(-50%) scale(" + (1 + (1 - sitterFade) * 0.6) + ")";
           }
-          drawSitter();
-          if (sitterVideo && sitterVideo.currentTime >= dur - 0.05) {
-            sitterVideo.currentTime = 0;
-            sitterVideo.play().catch(() => {});
-          }
           if (sitterTarget === 0 && sitterFade < 0.02) {
             sitter.hidden = true;
-            if (sitterVideo) sitterVideo.pause();
             const bubble = document.querySelector("[data-warko-sitter-bubble]");
             if (bubble) bubble.hidden = true;
           }
@@ -575,7 +551,6 @@
           walkerFlashStart = Date.now();
           sitter.hidden = false;
           sitterTarget = 1;
-          if (sitterVideo) { sitterVideo.currentTime = 0; sitterVideo.play().catch(() => {}); }
           window.setTimeout(() => { if (sitterActive) updateHeroWalkerVisibility(); }, 350);
         } else {
           sitterTarget = 0;
@@ -625,7 +600,6 @@
       }
       window.addEventListener("scroll", () => { if (syncWarkoSitter) syncWarkoSitter(); }, { passive: true });
       window.addEventListener("resize", () => { if (syncWarkoSitter) syncWarkoSitter(); });
-      if (sitterVideo) { sitterVideo.loop = false; }
       window.requestAnimationFrame(moveSitter);
     }
 
