@@ -221,6 +221,31 @@
     }
   }
 
+  // Telas da página ON RED: o menu é a tela inicial; cada tópico
+  // ABRE a sua seção como uma tela própria (nada de rolar a página),
+  // e VOLTAR retorna ao menu — igual ao menu do jogo.
+  function showOnRedMenu() {
+    if (!onredPage) return;
+    const hero = onredPage.querySelector(".onred-hero");
+    if (hero) hero.hidden = false;
+    onredPage.querySelectorAll(".onred-section").forEach((section) => { section.hidden = true; });
+    window.scrollTo(0, 0);
+  }
+  function openOnRedSection(id) {
+    if (!onredPage) return;
+    const target = document.getElementById(id);
+    const hero = onredPage.querySelector(".onred-hero");
+    if (!target || !hero) return;
+    hero.hidden = true;
+    onredPage.querySelectorAll(".onred-section").forEach((section) => { section.hidden = section !== target; });
+    window.scrollTo(0, 0);
+    const heading = target.querySelector("h2");
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus({ preventScroll: true });
+    }
+  }
+
   // Aba ON RED (em Projetos): igual à aba do mascote — esconde a
   // experiência e o portfólio e mostra a página de apresentação do jogo.
   function openOnRed() {
@@ -235,7 +260,7 @@
     portfolio.hidden = true;
     if (warkoPage) warkoPage.hidden = true;
     onredPage.hidden = false;
-    window.scrollTo(0, 0);
+    showOnRedMenu();
     updateHeroWalkerVisibility();
     if (syncWarkoSitter) syncWarkoSitter();
     const heading = onredPage.querySelector("h1");
@@ -361,6 +386,8 @@
     copyButton.addEventListener("click", copyPixKey);
     document.querySelectorAll("[data-open-warko]").forEach((button) => button.addEventListener("click", openWarko));
     document.querySelectorAll("[data-open-onred]").forEach((button) => button.addEventListener("click", openOnRed));
+    document.querySelectorAll("[data-onred-section]").forEach((button) => button.addEventListener("click", () => openOnRedSection(button.dataset.onredSection)));
+    document.querySelectorAll("[data-onred-menu]").forEach((button) => button.addEventListener("click", showOnRedMenu));
     const heroVideo = document.querySelector("[data-warko-hero-video]");
     if (heroVideo) {
       heroVideo.addEventListener("click", () => { heroVideo.currentTime = 0; heroVideo.play().catch(() => {}); });

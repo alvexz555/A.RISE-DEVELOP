@@ -713,20 +713,16 @@ h1 span {
 /* ON RED — página de apresentação (aba em Projetos). Visual do jogo:
    preto, quadrados vermelhos, azul do hexágono — não o do site A.RISE. */
 .onred-page{background:#000;color:#f5f5f5}
-.onred-page .header-label{color:#ed4545}
+.onred-page .header-label{color:#58bfff}
 .onred-page h1,.onred-page h2,.onred-page h3{color:#fff}
-.onred-page h2 span,.onred-page h3 span{color:#ed4545}
+.onred-page h2 span,.onred-page h3 span{color:#58bfff}
 .onred-page p{color:#d8d8dc}
-.onred-eyebrow{color:#ed4545}
+.onred-eyebrow{color:#58bfff}
 .onred-hero{position:relative;overflow:hidden;text-align:center;padding-top:56px}
 .onred-hero h1{font-size:clamp(72px,22vw,160px);line-height:.9;letter-spacing:-.04em;margin:8px 0 4px}
 .onred-hero h1 span{color:#ed4545;text-shadow:0 0 32px rgba(237,69,69,.55)}
 .onred-tagline{font-family:"Courier New",monospace;font-size:15px;letter-spacing:.35em;color:#fff;margin:10px 0 16px}
 .onred-intro{max-width:560px;font-size:17px;line-height:1.6;margin-left:auto;margin-right:auto}
-.onred-cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:24px 0}
-.onred-play{display:inline-block;background:#ed4545;color:#fff;font-weight:800;padding:14px 22px;border-radius:8px;text-decoration:none}
-.onred-play:hover{background:#ff5252}
-.onred-ghost{color:#a9eaff;font-weight:700;text-decoration:none;border-bottom:1px solid #58bfff;padding-bottom:2px}
 .onred-meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin:28px 0 8px;background:#0e1626;border:1px solid #24406b;border-radius:10px;padding:16px 20px;text-align:left}
 .onred-meta div{margin:0}
 .onred-meta dt{font-family:"Courier New",monospace;font-size:11px;letter-spacing:.2em;color:#77777e}
@@ -740,11 +736,11 @@ h1 span {
 .onred-section{padding:32px 20px;max-width:720px;margin:16px auto;background:#0b1220;border:1px solid #1e3a5f;border-radius:14px;scroll-margin-top:16px}
 .onred-section h2{font-size:clamp(30px,8vw,44px);line-height:1.05;margin:8px 0 16px}
 .onred-section p{font-size:16px;line-height:1.65}
-.onred-quote{font-size:20px;font-weight:800;color:#fff;border-left:3px solid #ed4545;padding-left:16px;margin:24px 0}
+.onred-quote{font-size:20px;font-weight:800;color:#fff;border-left:3px solid #58bfff;padding-left:16px;margin:24px 0}
 .onred-big{font-size:clamp(24px,7vw,36px);font-weight:900;letter-spacing:-.01em;color:#fff;margin:6px 0}
 .onred-big-red{color:#ed4545;text-shadow:0 0 24px rgba(237,69,69,.45)}
 .onred-sub{font-size:19px;margin:28px 0 8px}
-.onred-phase-num{font-family:"Courier New",monospace;font-size:12px;letter-spacing:.25em;color:#ed4545;margin:0 0 6px}
+.onred-phase-num{font-family:"Courier New",monospace;font-size:12px;letter-spacing:.25em;color:#58bfff;margin:0 0 6px}
 .onred-phases{display:grid;gap:12px;margin:24px 0}
 .onred-phases article{border:1px solid #24406b;border-radius:12px;padding:18px}
 .onred-phases h3{margin:0 0 6px;font-size:20px}
@@ -755,7 +751,7 @@ h1 span {
 .onred-boss h3{margin:0 0 8px;font-size:22px;letter-spacing:.04em}
 .onred-boss-note{font-size:14px;color:#a5a5aa}
 .onred-stats{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.onred-stats li{border:1px solid #333338;border-radius:999px;padding:6px 12px;font-size:13px;color:#d8d8dc}
+.onred-stats li{border:1px solid #24406b;border-radius:999px;padding:6px 12px;font-size:13px;color:#d8d8dc}
 .onred-stats strong{color:#fff}
 .boss-portrait{position:relative;height:150px;display:flex;align-items:center;justify-content:center;margin:4px 0 16px;overflow:hidden}
 .boss-sq{width:64px;height:64px;background:#ed4545;box-shadow:0 0 32px rgba(237,69,69,.7),0 0 90px rgba(237,69,69,.3);animation:boss-pulse 2.2s ease-in-out infinite}
@@ -778,18 +774,17 @@ h1 span {
 .onred-steps span{color:#d8d8dc;line-height:1.6}
 .onred-secrets{list-style:none;margin:20px 0;padding:0}
 .onred-secrets li{padding:12px 0 12px 28px;border-bottom:1px solid #1c1c1f;position:relative;line-height:1.6;color:#d8d8dc}
-.onred-secrets li::before{content:"";position:absolute;left:4px;top:20px;width:9px;height:9px;background:#ed4545}
+.onred-secrets li::before{content:"";position:absolute;left:4px;top:20px;width:9px;height:9px;background:#58bfff}
 .onred-note{font-size:14px;color:#a5a5aa}
 .onred-behind h3{color:#fff}
-.onred-timeline{list-style:none;margin:20px 0;padding:0 0 0 20px;border-left:2px solid #ed4545}
+.onred-timeline{list-style:none;margin:20px 0;padding:0 0 0 20px;border-left:2px solid #3b82f6}
 .onred-timeline li{margin:0 0 24px;position:relative}
-.onred-timeline li::before{content:"";position:absolute;left:-27px;top:6px;width:12px;height:12px;background:#ed4545}
+.onred-timeline li::before{content:"";position:absolute;left:-27px;top:6px;width:12px;height:12px;background:#58bfff}
 .onred-timeline strong{display:block;font-size:16px;letter-spacing:.06em;color:#fff;margin-bottom:4px}
 .onred-timeline span{color:#d8d8dc;line-height:1.6}
 .onred-archive article h3{color:#58bfff}
 .onred-final{text-align:left}
-.onred-final .onred-cta-row{margin-top:24px}
-.onred-page .footer{border-top:1px solid #1c1c1f}
+.onred-final .onred-page .footer{border-top:1px solid #1c1c1f}
 @media (min-width:700px){
   .onred-phases{grid-template-columns:repeat(3,1fr)}
   .onred-bosses{grid-template-columns:1fr}
@@ -808,3 +803,5 @@ h1 span {
 .onred-menu-btn--active span{color:#58bfff;font-size:20px;line-height:1}
 .onred-menu-foot{display:flex;justify-content:space-between;font-family:"Courier New",monospace;font-size:11px;letter-spacing:.2em;color:#77777e;margin:10px 0 0}
 .onred-back{margin-top:8px}
+
+.onred-credits{font-size:13px;color:#a5a5aa;line-height:1.6;margin:20px 0 0}
