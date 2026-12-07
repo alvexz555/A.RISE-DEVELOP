@@ -20,6 +20,10 @@
   ]));
 
   const startButton = document.querySelector("[data-pix-start]");
+  const skipButton = document.querySelector("[data-pix-skip]");
+  const skipConfirmation = document.querySelector("[data-pix-confirmation]");
+  const skipConfirmButton = document.querySelector("[data-pix-skip-confirm]");
+  const skipCancelButton = document.querySelector("[data-pix-skip-cancel]");
   const restartButton = document.querySelector("[data-pix-restart]");
   const presentationButton = document.querySelector("[data-pix-presentation]");
   const journeyButton = document.querySelector("[data-pix-journey]");
@@ -275,7 +279,7 @@
 
   function initialize() {
     const required = [
-      ...Object.values(screens), startButton, restartButton, presentationButton, presentationProjectsButton,
+      ...Object.values(screens), startButton, skipButton, skipConfirmation, skipConfirmButton, skipCancelButton, restartButton, presentationButton, presentationProjectsButton,
       continueDonationButton, journeyButton, copyButton, pixKeyDisplay, pixStatus,
       impactOverlay, experience, portfolio, processingMessage, processingPercent, processingStep, progressBar, progressFill
     ];
@@ -296,6 +300,18 @@
     pixKeyDisplay.textContent = PIX_KEY;
 
     startButton.addEventListener("click", startExperience);
+    skipButton.addEventListener("click", () => {
+      skipConfirmation.hidden = false;
+      skipCancelButton.focus();
+    });
+    skipConfirmButton.addEventListener("click", () => {
+      skipConfirmation.hidden = true;
+      openPortfolio();
+    });
+    skipCancelButton.addEventListener("click", () => {
+      skipConfirmation.hidden = true;
+      skipButton.focus();
+    });
     restartButton.addEventListener("click", restartExperience);
     presentationButton.addEventListener("click", () => showScreen("presentation"));
     presentationProjectsButton.addEventListener("click", openPortfolio);
