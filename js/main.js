@@ -43,6 +43,9 @@
   const warkoPage = document.getElementById("warko");
   const warkoWalker = document.querySelector("[data-warko-walker]");
   const warkoBubble = document.querySelector("[data-warko-bubble]");
+  let sitterActive = false;
+  let walkerFlashStart = 0;
+  let syncWarkoSitter = null;
   const warkoPhrases = [
     "E aí, mano! 👋",
     "Eu sou o warko, mascote da A.RISE! 🦖",
@@ -183,6 +186,7 @@
     if (warkoPage) warkoPage.hidden = true;
     portfolio.hidden = false;
     updateHeroWalkerVisibility();
+    if (syncWarkoSitter) syncWarkoSitter();
     const heading = portfolio.querySelector("h1");
     if (heading) {
       heading.setAttribute("tabindex", "-1");
@@ -207,6 +211,7 @@
     if (heroVideo) { heroVideo.currentTime = 0; heroVideo.play().catch(() => {}); }
     window.scrollTo(0, 0);
     updateHeroWalkerVisibility();
+    if (syncWarkoSitter) syncWarkoSitter();
     const heading = warkoPage.querySelector("h1");
     if (heading) {
       heading.setAttribute("tabindex", "-1");
@@ -218,6 +223,7 @@
   // visivel (topo da pagina) e volta quando a pessoa desce a pagina.
   function updateHeroWalkerVisibility() {
     if (!warkoWalker || !warkoPage) return;
+    if (sitterActive) { warkoWalker.style.display = "none"; return; }
     if (warkoPage.hidden) { warkoWalker.style.display = ""; return; }
     const heroVideo = document.querySelector("[data-warko-hero-video]");
     const heroBottom = heroVideo ? heroVideo.getBoundingClientRect().bottom : 400;
@@ -398,6 +404,14 @@
         let flameOpacity = 0;
         if (t > 8.8) { walkerOpacity = Math.max(0, 1 - (t - 8.8) / 1.2); flameOpacity = Math.min(1, (t - 8.8) / 1.2); }
         else if (t < 1.2) { walkerOpacity = Math.min(1, t / 1.2); flameOpacity = Math.max(0, 1 - t / 1.2); }
+        // Teleporte com o warko sentado: quando ele some do card, o
+        // mini warko ressurge em chamas no lugar de sempre (e vice-versa).
+        const flashAge = Date.now() - walkerFlashStart;
+        if (flashAge >= 0 && flashAge < 700) {
+          const p = flashAge / 700;
+          flameOpacity = Math.max(flameOpacity, 1 - p);
+          walkerOpacity = Math.min(walkerOpacity, p);
+        }
         warkoWalker.style.transform = "translateX(" + walkerX + "px)";
         if (walkerCanvas) walkerCanvas.style.opacity = String(walkerOpacity);
         if (walkerFlame) {
@@ -490,6 +504,89 @@
           window.open(warkoCurrentLink, "_blank", "noopener");
         });
       }
+    }
+
+
+    // Warko sentado no card WARKO (Projetos): ele fica sentado na borda
+    // do card balançando as pernas enquanto o card está visível. Quando
+    // a pessoa rola e passa do card, ele some em chamas (teleporte) e o
+    // mini warko volta a aparecer no lugar de sempre, embaixo, também
+    // em chamas. O vídeo tem fundo preto e vira transparência de verdade
+    // no canvas, igual ao mini warko — sem fundo, sem estragar a página.
+    const sitter = document.querySelector("[data-warko-sitter]");
+    const sitterSection = document.querySelector(".portfolio-warko");
+    if (sitter && sitterSection) {
+      const sitterVideo = document.querySelector("[data-warko-sitter-video]");
+      const sitterCanvas = document.querySelector("[data-warko-sitter-canvas]");
+      const sitterFlame = document.querySelector("[data-warko-sitter-flame]");
+      const sitterCtx = sitterCanvas ? sitterCanvas.getContext("2d", { willReadFrequently: true }) : null;
+      let sitterFade = 0;
+      let sitterTarget = 0;
+      const drawSitter = () => {
+        if (!sitterVideo || !sitterCtx || sitterVideo.readyState < 2) return;
+        sitterCtx.drawImage(sitterVideo, 0, 0, sitterCanvas.width, sitterCanvas.height);
+        const frame = sitterCtx.getImageData(0, 0, sitterCanvas.width, sitterCanvas.height);
+        const sitterData = frame.data;
+        for (let i = 0; i < sitterData.length; i += 4) {
+          const m = Math.max(sitterData[i], sitterData[i + 1], sitterData[i + 2]);
+          if (m < 28) sitterData[i + 3] = 0;
+          else if (m < 65) sitterData[i + 3] = Math.round((m - 28) / 37 * 255);
+        }
+        sitterCtx.putImageData(frame, 0, 0);
+      };
+      const moveSitter = () => {
+        if (!sitter.hidden) {
+          const t = sitterVideo ? sitterVideo.currentTime || 0 : 0;
+          const dur = (sitterVideo && sitterVideo.duration) || 6.5;
+          // Chama no fim/início do loop pra mascarar a troca de pose.
+          let loopOpacity = 1;
+          let loopFlame = 0;
+          if (t > dur - 0.6) { loopOpacity = Math.max(0, 1 - (t - (dur - 0.6)) / 0.6); loopFlame = Math.min(1, (t - (dur - 0.6)) / 0.6); }
+          else if (t < 0.6) { loopOpacity = Math.min(1, t / 0.6); loopFlame = Math.max(0, 1 - t / 0.6); }
+          sitterFade += (sitterTarget - sitterFade) * 0.12;
+          if (sitterCanvas) sitterCanvas.style.opacity = String(Math.max(0, loopOpacity * sitterFade));
+          if (sitterFlame) {
+            sitterFlame.style.opacity = String(Math.max(loopFlame, 1 - sitterFade));
+            sitterFlame.style.transform = "translateX(-50%) scale(" + (1 + (1 - sitterFade) * 0.6) + ")";
+          }
+          drawSitter();
+          if (sitterVideo && sitterVideo.currentTime >= dur - 0.05) {
+            sitterVideo.currentTime = 0;
+            sitterVideo.play().catch(() => {});
+          }
+          if (sitterTarget === 0 && sitterFade < 0.02) {
+            sitter.hidden = true;
+            if (sitterVideo) sitterVideo.pause();
+          }
+        }
+        window.requestAnimationFrame(moveSitter);
+      };
+      const setSitter = (on) => {
+        if (on === sitterActive) return;
+        sitterActive = on;
+        if (on) {
+          // O mini warko some em chamas e o sentado surge em chamas.
+          walkerFlashStart = Date.now();
+          sitter.hidden = false;
+          sitterTarget = 1;
+          if (sitterVideo) { sitterVideo.currentTime = 0; sitterVideo.play().catch(() => {}); }
+          window.setTimeout(() => { if (sitterActive) updateHeroWalkerVisibility(); }, 350);
+        } else {
+          sitterTarget = 0;
+          // O mini warko ressurge em chamas no lugar de sempre.
+          walkerFlashStart = Date.now();
+          updateHeroWalkerVisibility();
+        }
+      };
+      syncWarkoSitter = () => {
+        if (!portfolio || portfolio.hidden) { setSitter(false); return; }
+        const r = sitterSection.getBoundingClientRect();
+        setSitter(r.bottom > 80 && r.top < window.innerHeight - 80);
+      };
+      window.addEventListener("scroll", () => { if (syncWarkoSitter) syncWarkoSitter(); }, { passive: true });
+      window.addEventListener("resize", () => { if (syncWarkoSitter) syncWarkoSitter(); });
+      if (sitterVideo) { sitterVideo.loop = false; }
+      window.requestAnimationFrame(moveSitter);
     }
 
     showScreen("intro");
