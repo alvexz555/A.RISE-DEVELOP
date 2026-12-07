@@ -63,7 +63,6 @@
     "Meu criador precisa dormir mais. 😴",
     "Eu pareço tranquilo, mas tenho muita energia. ⚡",
     "Você de novo? Gostei de você. 👀",
-    "Estou de olho em você. Literalmente. 👁️",
     "Aceito pagamentos em folhas. 🍃",
     "Não sou fofo, sou intimidador. 😤",
     "Cadê meu intervalo? 🥱",
@@ -467,6 +466,9 @@
       let warkoCurrentLink = null;
       let warkoBubbleTimer = null;
       let warkoDeck = [];
+      // As duas primeiras falas são sempre as mesmas: "Ouww você é novo
+      // por aqui?" e depois "Clica em mim de novo, vai." O resto do
+      // baralho é embaralhado e não repete até passar por todas.
       const shuffleWarkoDeck = () => {
         warkoDeck = warkoPhrases.map((_, i) => i);
         for (let i = warkoDeck.length - 1; i > 0; i--) {
@@ -475,6 +477,10 @@
           warkoDeck[i] = warkoDeck[j];
           warkoDeck[j] = tmp;
         }
+        const first = warkoPhrases.indexOf("Ouww você é novo por aqui? 👀");
+        const second = warkoPhrases.indexOf("Clica em mim de novo, vai. 👆");
+        warkoDeck = warkoDeck.filter((i) => i !== first && i !== second);
+        warkoDeck.push(second, first);
       };
       shuffleWarkoDeck();
       warkoWalker.addEventListener("click", () => {
