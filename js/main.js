@@ -561,6 +561,8 @@
           if (sitterTarget === 0 && sitterFade < 0.02) {
             sitter.hidden = true;
             if (sitterVideo) sitterVideo.pause();
+            const bubble = document.querySelector("[data-warko-sitter-bubble]");
+            if (bubble) bubble.hidden = true;
           }
         }
         window.requestAnimationFrame(moveSitter);
@@ -587,6 +589,39 @@
         const r = sitterSection.getBoundingClientRect();
         setSitter(r.bottom > 80 && r.top < window.innerHeight - 80);
       };
+      // Falas só do warko sentado (do Júnior, 2026-12-07): sequências
+      // fixas, na ordem — algumas só fazem sentido em sequência. O "Rawr"
+      // entra entre as sequências. Clicar nele sentado mostra a próxima
+      // fala no balão; clicar no balão (ou no botão do card) abre a aba
+      // do mascote — que é a piada do "Em mim não".
+      const sitterSequences = [
+        ["Vem me conhecer, clica em baixo 👇", "Em mim não 🤡"],
+        ["Projeto não 😤... Eu sou o warko", "O dinossauro fodastico 🦖", "Eu sou tão importante que tenho um pedaço do site só pra mim 😌"],
+        ["Cê vai querer ver meu shape 😏", "Item mítico desbloqueado 🦖 warko"],
+        ["Clica em baixo vaiii 🙏", "Clica aí 😏 é de graça"]
+      ];
+      const sitterPlaylist = [];
+      sitterSequences.forEach((seq, i) => {
+        sitterPlaylist.push(...seq);
+        if (i < sitterSequences.length - 1) sitterPlaylist.push("Rawr 🦖");
+      });
+      const sitterBubble = document.querySelector("[data-warko-sitter-bubble]");
+      let sitterPhraseIndex = 0;
+      let sitterBubbleTimer = null;
+      sitter.addEventListener("click", () => {
+        if (!sitterBubble || sitterPlaylist.length === 0) return;
+        sitterBubble.textContent = sitterPlaylist[sitterPhraseIndex];
+        sitterPhraseIndex = (sitterPhraseIndex + 1) % sitterPlaylist.length;
+        sitterBubble.hidden = false;
+        if (sitterBubbleTimer !== null) window.clearTimeout(sitterBubbleTimer);
+        sitterBubbleTimer = window.setTimeout(() => { sitterBubble.hidden = true; }, 4500);
+      });
+      if (sitterBubble) {
+        sitterBubble.addEventListener("click", (event) => {
+          event.stopPropagation();
+          openWarko();
+        });
+      }
       window.addEventListener("scroll", () => { if (syncWarkoSitter) syncWarkoSitter(); }, { passive: true });
       window.addEventListener("resize", () => { if (syncWarkoSitter) syncWarkoSitter(); });
       if (sitterVideo) { sitterVideo.loop = false; }

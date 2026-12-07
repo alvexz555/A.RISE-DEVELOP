@@ -686,6 +686,7 @@ h1 span {
 .warko-sitter canvas{display:block;width:76px;height:auto;background:transparent}
 .warko-sitter .warko-flame{width:84px;height:98px}
 .warko-sitter:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.warko-sitter-bubble{bottom:calc(100% + 10px);z-index:4}
 .warko-bubble--cta{cursor:pointer;border:2px solid #ff3b00}
 .warko-bubble{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);width:180px;max-width:70vw;white-space:normal;text-align:center;background:#fff;color:#09090b;font-size:14px;font-weight:600;padding:8px 12px;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.4)}
 
