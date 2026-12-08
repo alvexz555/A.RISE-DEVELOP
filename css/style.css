@@ -795,7 +795,7 @@ h1 span {
 .onred-menu-btn:hover,.onred-menu-btn:active{border-color:#58bfff}
 .onred-menu-btn--active{border-color:#3b82f6;box-shadow:0 0 0 1px #3b82f6,0 0 24px rgba(59,130,246,.35)}
 .onred-menu-btn--active span{color:#58bfff;font-size:20px;line-height:1}
-.onred-menu-foot{display:flex;justify-content:space-between;font-family:"Courier New",monospace;font-size:11px;letter-spacing:.2em;color:#77777e;margin:10px 0 0}
+.onred-menu-foot{display:flex;justify-content:space-between;width:100%;font-family:"Courier New",monospace;font-size:11px;letter-spacing:.2em;color:#77777e;margin:10px 0 0}
 .onred-back{margin-top:8px}
 
 .onred-credits{font-size:13px;color:#a5a5aa;line-height:1.6;margin:20px 0 0}
