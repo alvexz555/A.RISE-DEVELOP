@@ -689,6 +689,8 @@ h1 span {
 .warko-sitter-shinL{transform-origin:54.4% 76.7%;animation:sitter-swing 1.8s ease-in-out infinite alternate}
 .warko-sitter-shinR{transform-origin:79.9% 75.7%;animation:sitter-swing 1.8s ease-in-out -0.9s infinite alternate}
 @keyframes sitter-swing{from{transform:rotate(-15deg)}to{transform:rotate(15deg)}}
+.warko-sitter.sitter-jump{transform-origin:50% 100%;animation:sitter-jump .55s ease-out}
+@keyframes sitter-jump{0%{transform:translateX(-50%) translateY(0)}35%{transform:translateX(-50%) translateY(-18px)}60%{transform:translateX(-50%) translateY(0) scale(1.06,.94)}80%{transform:translateX(-50%) translateY(-4px)}100%{transform:translateX(-50%) translateY(0)}}
 @keyframes sitter-bob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
 .warko-sitter .warko-flame{width:84px;height:98px}
 .warko-sitter:focus-visible{outline:2px solid var(--accent);outline-offset:4px}

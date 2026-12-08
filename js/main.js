@@ -642,11 +642,17 @@
       let sitterBubbleTimer = null;
       sitter.addEventListener("click", () => {
         if (!sitterBubble || sitterPlaylist.length === 0) return;
+        sitter.classList.remove("sitter-jump");
+        void sitter.offsetWidth;
+        sitter.classList.add("sitter-jump");
         sitterBubble.textContent = sitterPlaylist[sitterPhraseIndex];
         sitterPhraseIndex = (sitterPhraseIndex + 1) % sitterPlaylist.length;
         sitterBubble.hidden = false;
         if (sitterBubbleTimer !== null) window.clearTimeout(sitterBubbleTimer);
         sitterBubbleTimer = window.setTimeout(() => { sitterBubble.hidden = true; }, 4500);
+      });
+      sitter.addEventListener("animationend", (event) => {
+        if (event.animationName === "sitter-jump") sitter.classList.remove("sitter-jump");
       });
       if (sitterBubble) {
         sitterBubble.addEventListener("click", (event) => {
