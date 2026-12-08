@@ -730,6 +730,17 @@ h1 span {
 .onred-meta div{margin:0}
 .onred-meta dt{font-family:"Courier New",monospace;font-size:11px;letter-spacing:.2em;color:#77777e}
 .onred-meta dd{margin:4px 0 0;font-weight:800;font-size:14px;color:#fff}
+#onred-segredos{position:relative;overflow:hidden}
+.onred-easter-egg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:5}
+.onred-easter-egg[hidden]{display:none}
+.easter-warko{position:relative;width:200px;height:237px;animation:easter-pop .45s cubic-bezier(.2,1.6,.4,1)}
+.easter-warko img{position:absolute;left:0;top:0;width:200px;height:237px;display:block;background:transparent}
+.warko-bubble.easter-bubble{left:calc(100% - 40px);top:-18px;bottom:auto;width:auto;font-size:30px;padding:4px 12px;border:2px solid var(--warko);border-radius:16px;transform:rotate(4deg)}
+.easter-bubble::after{content:"";position:absolute;left:10px;bottom:-9px;width:18px;height:18px;background:#fff;border-right:2px solid var(--warko);border-bottom:2px solid var(--warko);transform:rotate(45deg)}
+.warko-flame.easter-flame{transform:translateX(-50%) scale(2.4);opacity:0;transition:opacity .25s}
+.onred-easter-egg.egg-burn .easter-flame{opacity:1}
+.onred-easter-egg.egg-burn .easter-warko{opacity:0;transition:opacity .3s .1s}
+@keyframes easter-pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 .onred-section{padding:32px 20px;max-width:720px;margin:16px auto;background:#0b1220;border:1px solid #1e3a5f;border-radius:14px;scroll-margin-top:16px}
 .onred-section h2{font-size:clamp(30px,8vw,44px);line-height:1.05;margin:8px 0 16px}
 .onred-section p{font-size:16px;line-height:1.65}

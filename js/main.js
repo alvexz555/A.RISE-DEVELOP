@@ -224,8 +224,34 @@
   // Telas da página ON RED: o menu é a tela inicial; cada tópico
   // ABRE a sua seção como uma tela própria (nada de rolar a página),
   // e VOLTAR retorna ao menu — igual ao menu do jogo.
+  // Easter egg do warko na aba SEGREDOS (do Júnior, 2026-12-07): ao
+  // entrar na seção, um warko grandão aparece com 🤫, depois some no
+  // fogo. Só uma vez por entrada na seção.
+  const easterEgg = document.querySelector("[data-onred-easter-egg]");
+  const easterWarko = document.querySelector("[data-easter-warko]");
+  let easterEggShown = false;
+  let easterEggTimer = null;
+  function showEasterEgg() {
+    if (!easterEgg || !easterWarko || easterEggShown) return;
+    easterEggShown = true;
+    if (!easterWarko.querySelector("img")) {
+      document.querySelectorAll("[data-warko-sitter] img").forEach((img) => easterWarko.appendChild(img.cloneNode()));
+    }
+    easterEgg.hidden = false;
+    easterEgg.classList.remove("egg-burn");
+    if (easterEggTimer !== null) window.clearTimeout(easterEggTimer);
+    easterEggTimer = window.setTimeout(() => {
+      easterEgg.classList.add("egg-burn");
+      easterEggTimer = window.setTimeout(() => {
+        easterEgg.hidden = true;
+        easterEgg.classList.remove("egg-burn");
+        easterEggTimer = null;
+      }, 800);
+    }, 1700);
+  }
   function showOnRedMenu() {
     if (!onredPage) return;
+    easterEggShown = false;
     const hero = onredPage.querySelector(".onred-hero");
     if (hero) hero.hidden = false;
     onredPage.querySelectorAll(".onred-section").forEach((section) => { section.hidden = true; });
@@ -238,6 +264,8 @@
     if (!target || !hero) return;
     hero.hidden = true;
     onredPage.querySelectorAll(".onred-section").forEach((section) => { section.hidden = section !== target; });
+    if (id === "onred-segredos") showEasterEgg();
+    else easterEggShown = false;
     window.scrollTo(0, 0);
     const heading = target.querySelector("h2");
     if (heading) {
