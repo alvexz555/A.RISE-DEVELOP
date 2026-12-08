@@ -748,12 +748,13 @@ h1 span {
 .onred-stats li{border:1px solid #24406b;border-radius:999px;padding:6px 12px;font-size:13px;color:#d8d8dc}
 .onred-stats strong{color:#fff}
 .boss-portrait{position:relative;height:150px;display:flex;align-items:center;justify-content:center;margin:4px 0 16px;overflow:hidden}
-.boss-sq{width:64px;height:64px;background:#ed4545;box-shadow:0 0 32px rgba(237,69,69,.7),0 0 90px rgba(237,69,69,.3);animation:boss-pulse 2.2s ease-in-out infinite}
+.boss-sq{position:relative;width:64px;height:64px;background:#168BFF;border:2px solid #65B8FF;box-shadow:0 0 32px rgba(22,139,255,.7),0 0 90px rgba(22,139,255,.3);animation:boss-pulse 2.2s ease-in-out infinite}
+.boss-sq::after{content:"";position:absolute;inset:4px;background:rgba(8,13,22,.9)}
 @keyframes boss-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 .boss-saw-svg{width:130px;height:130px;animation:boss-spin 10s linear infinite}
 .boss-hex-svg{width:120px;height:120px}
 .boss-orbit{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;animation:boss-spin 6s linear infinite}
-.boss-orb{position:absolute;width:12px;height:12px;background:#ed4545;box-shadow:0 0 12px rgba(237,69,69,.8)}
+.boss-orb{position:absolute;width:12px;height:12px;background:#58BFFF;box-shadow:0 0 12px rgba(88,191,255,.8);animation:boss-spin 6s linear infinite reverse}
 .boss-orb.o1{left:50%;top:0;margin-left:-6px}
 .boss-orb.o2{right:0;top:50%;margin-top:-6px}
 .boss-orb.o3{left:50%;bottom:0;margin-left:-6px}
