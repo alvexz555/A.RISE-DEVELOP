@@ -694,7 +694,8 @@ h1 span {
 @keyframes sitter-bob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
 .warko-sitter .warko-flame{width:84px;height:98px}
 .warko-sitter:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.warko-sitter-bubble{bottom:calc(100% + 10px);z-index:4}
+.warko-bubble.warko-sitter-bubble{left:calc(50% + 85px);bottom:calc(100% + 16px);z-index:4;border-radius:16px;transform:translateX(-50%) rotate(-1.5deg)}
+.warko-sitter-bubble::after{content:"";position:absolute;left:10px;bottom:-9px;width:18px;height:18px;background:#fff;border-right:2px solid var(--warko);border-bottom:2px solid var(--warko);transform:rotate(45deg)}
 .warko-bubble--cta{cursor:pointer;border:2px solid var(--warko)}
 .warko-bubble{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);width:180px;max-width:70vw;white-space:normal;text-align:center;background:#fff;color:#09090b;font-size:14px;font-weight:600;padding:8px 12px;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.4)}
 
