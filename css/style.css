@@ -33,6 +33,10 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
 a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 5px;
@@ -688,7 +692,7 @@ h1 span {
 .warko-sitter-body{animation:sitter-bob 3.2s ease-in-out infinite alternate}
 .warko-sitter-shinL{transform-origin:54.4% 76.7%;animation:sitter-swing 1.8s ease-in-out infinite alternate}
 .warko-sitter-shinR{transform-origin:79.9% 75.7%;animation:sitter-swing 1.8s ease-in-out -0.9s infinite alternate}
-@keyframes sitter-swing{from{transform:rotate(-15deg)}to{transform:rotate(15deg)}}
+@keyframes sitter-swing{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
 .warko-sitter.sitter-jump{transform-origin:50% 100%;animation:sitter-jump .55s ease-out}
 @keyframes sitter-jump{0%{transform:translateX(-50%) translateY(0)}35%{transform:translateX(-50%) translateY(-18px)}60%{transform:translateX(-50%) translateY(0) scale(1.06,.94)}80%{transform:translateX(-50%) translateY(-4px)}100%{transform:translateX(-50%) translateY(0)}}
 @keyframes sitter-bob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
@@ -711,7 +715,7 @@ h1 span {
 @keyframes flame-dance{0%{transform:translateX(-3px) scaleY(.72) scaleX(1.14) rotate(-8deg);border-radius:50% 50% 42% 58%/58% 66% 34% 42%}25%{transform:translateX(2px) scaleY(1.18) scaleX(.88) rotate(6deg);border-radius:58% 42% 52% 48%/76% 58% 40% 26%}50%{transform:translateX(-2px) scaleY(.85) scaleX(1.12) rotate(-5deg);border-radius:46% 54% 44% 56%/62% 72% 28% 38%}75%{transform:translateX(3px) scaleY(1.28) scaleX(.84) rotate(8deg);border-radius:60% 40% 54% 46%/78% 60% 38% 24%}100%{transform:translateX(-1px) scaleY(.78) scaleX(1.08) rotate(-3deg);border-radius:50% 50% 46% 54%/60% 68% 32% 40%}}
 @keyframes warko-walk{0%{transform:translateX(0) scaleX(1)}49%{transform:translateX(calc(100vw - 84px)) scaleX(1)}50%{transform:translateX(calc(100vw - 84px)) scaleX(-1)}99%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
 @keyframes warko-bob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-6px) rotate(3deg)}}
-@media (prefers-reduced-motion: reduce){.warko-walker,.warko-walker img,.warko-sitter img{animation:none}}
+@media (prefers-reduced-motion: reduce){.warko-walker,.warko-walker img{animation:none}}
 
 /* ON RED — página de apresentação (aba em Projetos). Visual do jogo:
    preto, quadrados vermelhos, azul do hexágono — não o do site A.RISE. */
