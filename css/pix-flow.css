@@ -1211,3 +1211,8 @@
   .case-hero { padding: 56px 0 38px; }
   .case-section { padding: 46px 0; }
 }
+
+.design-section .portfolio-link {
+  display: flex;
+  width: fit-content;
+}
