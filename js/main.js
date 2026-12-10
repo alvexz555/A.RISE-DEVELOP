@@ -241,6 +241,7 @@
   const easterVideo = document.querySelector("[data-easter-video]");
   let easterEggShown = false;
   let easterEggTimer = null;
+  let easterFadeTimer = null;
   // Tira o preto do video quadro a quadro (chroma key): o preto vira
   // transparencia de verdade, nao mistura. O oculos escuro fica, porque
   // a lente tem vermelho/laranja bem acima do limiar do preto. Usado pelo
@@ -286,8 +287,15 @@
     if (easterCanvas) easterCanvas.style.opacity = "1";
     easterEgg.hidden = false;
     if (easterEggTimer !== null) window.clearTimeout(easterEggTimer);
-    // O vídeo toca inteiro (com o fogo da própria animação) e o ovo
-    // some aos 6.5s. Sem chama do site depois (removida a pedido).
+    if (easterFadeTimer !== null) window.clearTimeout(easterFadeTimer);
+    // Fade de saída (2026-12-10 19:15, a pedido): aos 5.6s, quando o fogo
+    // da própria animação já engoliu ele, o canvas começa a sumir em fade
+    // (transition .8s no CSS) e some de vez aos 6.5s — ele se dissolve no
+    // fogo em vez de sumir de uma vez. Sem chama do site depois.
+    easterFadeTimer = window.setTimeout(() => {
+      if (easterCanvas) easterCanvas.style.opacity = "0";
+      easterFadeTimer = null;
+    }, 5600);
     easterEggTimer = window.setTimeout(() => {
       easterEgg.hidden = true;
       if (easterVideo) easterVideo.pause();
