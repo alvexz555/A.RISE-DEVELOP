@@ -225,13 +225,15 @@
   // ABRE a sua seção como uma tela própria (nada de rolar a página),
   // e VOLTAR retorna ao menu — igual ao menu do jogo.
   // Easter egg do warko na aba SEGREDOS (do Júnior, 2026-12-07; refino
-  // 2026-12-10 18:47): ao entrar na seção, toca o vídeo do shh — o nosso
-  // warko aparece BEM GRANDÃO no meio da seção fazendo 🤫. O VÍDEO
-  // CONTINUA O MESMO (v3, fundo PRETO PURO, com o fogo da própria
-  // animação); só ganhou 32px de margem preta embaixo (canvas 384x488)
-  // pra as pernas e os pés NÃO ficarem cortados na borda do quadro —
-  // o foguinho do site depois da animação continua fora. O ovo some
-  // aos 6.5s. Só uma vez por entrada na seção.
+  // 2026-12-10 19:00): ao entrar na seção, toca o vídeo do shh — o nosso
+  // warko aparece no meio da seção fazendo 🤫, com o fogo da própria
+  // animação. ATENÇÃO: o vídeo que estava no ar tinha as pernas cortadas
+  // na origem — o "restaura vídeo" do outro chat usou um vídeo com zoom
+  // (pernas cortadas nas coxas). Este é o v3 CERTO (fundo PRETO PURO),
+  // encolhido pra 90% e com margem preta em volta (canvas 384x520):
+  // pernas e pés inteiros, com espaço embaixo. O foguinho do site depois
+  // da animação continua fora. O ovo some aos 6.5s. Só uma vez por
+  // entrada na seção.
   const easterEgg = document.querySelector("[data-onred-easter-egg]");
   const easterWarko = document.querySelector("[data-easter-warko]");
   const easterCanvas = document.querySelector("[data-easter-canvas]");

@@ -737,7 +737,7 @@ h1 span {
 #onred-segredos{position:relative;overflow:hidden}
 .onred-easter-egg{position:absolute;inset:0;pointer-events:none;z-index:5}
 .onred-easter-egg[hidden]{display:none}
-.easter-warko{position:absolute;left:50%;top:20%;width:min(350px,92vw);aspect-ratio:384/488;transform:translateX(-50%);overflow:visible}
+.easter-warko{position:absolute;left:50%;top:20%;width:min(320px,82vw);aspect-ratio:384/520;transform:translateX(-50%);overflow:visible}
 .easter-warko canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;background:transparent;filter:drop-shadow(0 0 10px rgba(88,191,255,.35));transition:opacity .8s ease}
 .onred-section{padding:32px 20px;max-width:720px;margin:16px auto;background:#0b1220;border:1px solid #1e3a5f;border-radius:14px;scroll-margin-top:16px}
 .onred-section h2{font-size:clamp(30px,8vw,44px);line-height:1.05;margin:8px 0 16px}
