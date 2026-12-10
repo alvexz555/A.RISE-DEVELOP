@@ -225,33 +225,23 @@
   // ABRE a sua seção como uma tela própria (nada de rolar a página),
   // e VOLTAR retorna ao menu — igual ao menu do jogo.
   // Easter egg do warko na aba SEGREDOS (do Júnior, 2026-12-07; refino
-  // 2026-12-10): ao entrar na seção, o warko espia da borda direita
-  // com 🤫, dá uma inclinada pra dentro e some no fogo do teleporte.
+  // 2026-12-10): ao entrar na seção, o warko desliza da borda direita,
+  // faz o sinal de silêncio (dedo na boca) inclinando pra dentro e volta
+  // pra borda. A animação inteira é o keyframe easter-shush no CSS.
   // Só uma vez por entrada na seção.
   const easterEgg = document.querySelector("[data-onred-easter-egg]");
   const easterWarko = document.querySelector("[data-easter-warko]");
   let easterEggShown = false;
   let easterEggTimer = null;
-  let easterLeanTimer = null;
   function showEasterEgg() {
     if (!easterEgg || !easterWarko || easterEggShown) return;
     easterEggShown = true;
-    if (!easterWarko.querySelector("img")) {
-      document.querySelectorAll("[data-warko-sitter] img").forEach((img) => easterWarko.appendChild(img.cloneNode()));
-    }
     easterEgg.hidden = false;
-    easterEgg.classList.remove("egg-burn", "egg-lean");
     if (easterEggTimer !== null) window.clearTimeout(easterEggTimer);
-    if (easterLeanTimer !== null) window.clearTimeout(easterLeanTimer);
-    easterLeanTimer = window.setTimeout(() => { easterEgg.classList.add("egg-lean"); }, 400);
     easterEggTimer = window.setTimeout(() => {
-      easterEgg.classList.add("egg-burn");
-      easterEggTimer = window.setTimeout(() => {
-        easterEgg.hidden = true;
-        easterEgg.classList.remove("egg-burn", "egg-lean");
-        easterEggTimer = null;
-      }, 800);
-    }, 1500);
+      easterEgg.hidden = true;
+      easterEggTimer = null;
+    }, 3200);
   }
   function showOnRedMenu() {
     if (!onredPage) return;

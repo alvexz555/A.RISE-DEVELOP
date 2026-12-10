@@ -737,14 +737,9 @@ h1 span {
 #onred-segredos{position:relative;overflow:hidden}
 .onred-easter-egg{position:absolute;inset:0;pointer-events:none;z-index:5}
 .onred-easter-egg[hidden]{display:none}
-.easter-warko{position:absolute;right:-34px;top:30%;width:104px;height:123px;animation:easter-peek .38s cubic-bezier(.2,1.6,.4,1);transition:transform .4s ease}
-.easter-warko img{position:absolute;left:0;top:0;width:104px;height:123px;display:block;background:transparent;filter:drop-shadow(0 0 10px rgba(88,191,255,.35))}
-.easter-warko .warko-sitter-body,.easter-warko .warko-sitter-shinL,.easter-warko .warko-sitter-shinR{animation:none}
-.onred-easter-egg.egg-lean .easter-warko{transform:translateX(-16px) rotate(-4deg)}
-.warko-flame.easter-flame{width:70px;height:82px;transform:translateX(-50%) scale(1.5);opacity:0;transition:opacity .25s}
-.onred-easter-egg.egg-burn .easter-flame{opacity:1}
-.onred-easter-egg.egg-burn .easter-warko img{opacity:0;transition:opacity .3s .1s}
-@keyframes easter-peek{from{transform:translateX(46px);opacity:0}to{transform:translateX(0);opacity:1}}
+.easter-warko{position:absolute;right:-4px;top:28%;width:112px;height:96px;overflow:hidden;animation:easter-shush 3.2s ease-in-out both}
+.easter-warko img{position:absolute;left:0;top:0;width:112px;height:auto;display:block;background:transparent;filter:drop-shadow(0 0 10px rgba(88,191,255,.35))}
+@keyframes easter-shush{0%{transform:translateX(115%) rotate(0deg)}10%{transform:translateX(0) rotate(0deg)}18%{transform:translateX(-14px) rotate(-5deg)}27%{transform:translateX(-17px) rotate(-6deg)}36%{transform:translateX(-14px) rotate(-5deg)}45%{transform:translateX(-17px) rotate(-6deg)}56%{transform:translateX(-14px) rotate(-5deg)}66%{transform:translateX(0) rotate(0deg)}82%{transform:translateX(45%) rotate(0deg)}100%{transform:translateX(115%) rotate(0deg)}}
 .onred-section{padding:32px 20px;max-width:720px;margin:16px auto;background:#0b1220;border:1px solid #1e3a5f;border-radius:14px;scroll-margin-top:16px}
 .onred-section h2{font-size:clamp(30px,8vw,44px);line-height:1.05;margin:8px 0 16px}
 .onred-section p{font-size:16px;line-height:1.65}
