@@ -225,21 +225,46 @@
   // ABRE a sua seção como uma tela própria (nada de rolar a página),
   // e VOLTAR retorna ao menu — igual ao menu do jogo.
   // Easter egg do warko na aba SEGREDOS (do Júnior, 2026-12-07; refino
-  // 2026-12-10): ao entrar na seção, o warko desliza da borda direita,
-  // faz o sinal de silêncio (dedo na boca) inclinando pra dentro e volta
-  // pra borda. A animação inteira é o keyframe easter-shush no CSS.
+  // 2026-12-10): ao entrar na seção, toca um VÍDEO NOVO feito pro ovo —
+  // o nosso warko desliza da borda direita, inclina pra dentro e volta
+  // pra borda (3.2s, fundo preto com chroma key, igual ao walker). Nada
+  // reutilizado: nem a imagem gerada, nem o vídeo do walker.
   // Só uma vez por entrada na seção.
   const easterEgg = document.querySelector("[data-onred-easter-egg]");
   const easterWarko = document.querySelector("[data-easter-warko]");
+  const easterCanvas = document.querySelector("[data-easter-canvas]");
+  const easterCtx = easterCanvas ? easterCanvas.getContext("2d", { willReadFrequently: true }) : null;
+  const easterVideo = document.querySelector("[data-easter-video]");
   let easterEggShown = false;
   let easterEggTimer = null;
+  // Tira o preto do video quadro a quadro (chroma key): o preto vira
+  // transparencia de verdade, nao mistura. O oculos escuro fica, porque
+  // a lente tem vermelho/laranja bem acima do limiar do preto. Usado pelo
+  // walker do rodape e pelo ovo de Segredos (mesmo video, mesmo warko).
+  function drawKeyedVideo(video, ctx, w, h) {
+    if (!video || !ctx || video.readyState < 2) return;
+    ctx.drawImage(video, 0, 0, w, h);
+    const frame = ctx.getImageData(0, 0, w, h);
+    const d = frame.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const m = Math.max(d[i], d[i + 1], d[i + 2]);
+      if (m < 28) d[i + 3] = 0;
+      else if (m < 65) d[i + 3] = Math.round((m - 28) / 37 * 255);
+    }
+    ctx.putImageData(frame, 0, 0);
+  }
   function showEasterEgg() {
     if (!easterEgg || !easterWarko || easterEggShown) return;
     easterEggShown = true;
+    if (easterVideo) {
+      try { easterVideo.currentTime = 0; } catch (err) {}
+      easterVideo.play().catch(() => {});
+    }
     easterEgg.hidden = false;
     if (easterEggTimer !== null) window.clearTimeout(easterEggTimer);
     easterEggTimer = window.setTimeout(() => {
       easterEgg.hidden = true;
+      if (easterVideo) easterVideo.pause();
       easterEggTimer = null;
     }, 3200);
   }
@@ -421,20 +446,8 @@
       const walkerCanvas = document.querySelector("[data-warko-canvas]");
       const walkerFlame = document.querySelector("[data-warko-flame]");
       const walkerCtx = walkerCanvas ? walkerCanvas.getContext("2d", { willReadFrequently: true }) : null;
-      // Tira o preto do video quadro a quadro (chroma key): o preto vira
-      // transparencia de verdade, nao mistura. O oculos escuro fica, porque
-      // a lente tem vermelho/laranja bem acima do limiar do preto.
       const drawWalker = () => {
-        if (!walkerVideo || !walkerCtx || walkerVideo.readyState < 2) return;
-        walkerCtx.drawImage(walkerVideo, 0, 0, walkerCanvas.width, walkerCanvas.height);
-        const frame = walkerCtx.getImageData(0, 0, walkerCanvas.width, walkerCanvas.height);
-        const d = frame.data;
-        for (let i = 0; i < d.length; i += 4) {
-          const m = Math.max(d[i], d[i + 1], d[i + 2]);
-          if (m < 28) d[i + 3] = 0;
-          else if (m < 65) d[i + 3] = Math.round((m - 28) / 37 * 255);
-        }
-        walkerCtx.putImageData(frame, 0, 0);
+        drawKeyedVideo(walkerVideo, walkerCtx, walkerCanvas.width, walkerCanvas.height);
       };
       const easeInOut = (p) => p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
       // O relogio e o proprio video (currentTime): o JS nunca sai do ritmo.
@@ -500,6 +513,11 @@
           warkoBubble.style.transform = "translateX(calc(-50% + " + shift + "px))";
         }
         drawWalker();
+        // Ovo de Segredos: desenha o MESMO vídeo do walker no canvas do
+        // ovo (com o mesmo chroma key), só enquanto o ovo está visível.
+        if (easterEgg && !easterEgg.hidden && easterVideo && easterCtx) {
+          drawKeyedVideo(easterVideo, easterCtx, easterCanvas.width, easterCanvas.height);
+        }
         if (walkerVideo && walkerVideo.currentTime >= 9.95) {
           // Avanca a base pro proximo loop. No desktop, de vez em quando
           // (~30%) ele teleporta um passo extra pra frente; e quando o
