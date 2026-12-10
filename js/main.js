@@ -225,11 +225,12 @@
   // ABRE a sua seção como uma tela própria (nada de rolar a página),
   // e VOLTAR retorna ao menu — igual ao menu do jogo.
   // Easter egg do warko na aba SEGREDOS (do Júnior, 2026-12-07; refino
-  // 2026-12-10 17:30): ao entrar na seção, toca o VÍDEO NOVO do shh —
+  // 2026-12-10 17:55): ao entrar na seção, toca o VÍDEO NOVO do shh —
   // o nosso warko aparece BEM GRANDÃO no meio da seção fazendo 🤫 e sai
   // engolido pelo fogo, com a MESMA chama do walker (.warko-flame).
-  // Vídeo gerado do warko real, fundo branco removido e recomposto sobre
-  // preto (6.5s, 384x456), então o chroma key é o mesmo do walker.
+  // Vídeo v3 gerado do warko real com fundo PRETO PURO (6.5s, 384x456):
+  // sem colorkey de branco, então os brilhos claros dele não viram
+  // transparência; pernas e pés aparecem inteiros, com margem.
   // Só uma vez por entrada na seção.
   const easterEgg = document.querySelector("[data-onred-easter-egg]");
   const easterWarko = document.querySelector("[data-easter-warko]");
