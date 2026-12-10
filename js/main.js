@@ -241,7 +241,6 @@
   const easterVideo = document.querySelector("[data-easter-video]");
   let easterEggShown = false;
   let easterEggTimer = null;
-  let easterFadeTimer = null;
   // Tira o preto do video quadro a quadro (chroma key): o preto vira
   // transparencia de verdade, nao mistura. O oculos escuro fica, porque
   // a lente tem vermelho/laranja bem acima do limiar do preto. Usado pelo
@@ -287,21 +286,20 @@
     if (easterCanvas) easterCanvas.style.opacity = "1";
     easterEgg.hidden = false;
     if (easterEggTimer !== null) window.clearTimeout(easterEggTimer);
-    if (easterFadeTimer !== null) window.clearTimeout(easterFadeTimer);
-    // Fade de saída (2026-12-10 19:15, a pedido): aos 5.6s, quando o fogo
-    // da própria animação já engoliu ele, o canvas começa a sumir em fade
-    // (transition .8s no CSS) e some de vez aos 6.5s — ele se dissolve no
-    // fogo em vez de sumir de uma vez. Sem chama do site depois.
-    easterFadeTimer = window.setTimeout(() => {
-      if (easterCanvas) easterCanvas.style.opacity = "0";
-      easterFadeTimer = null;
-    }, 5600);
+    // Fade de saída guiado pelo TEMPO DO VÍDEO (2026-12-10 19:45, a pedido):
+    // o fade antigo era por relógio (5.6s) e no celular o vídeo pode começar
+    // com atraso — aí ele sumia antes de queimar de verdade e cortava no
+    // meio do fogo (o "baque"). Agora a saída é calculada no loop de
+    // animação a partir de easterVideo.currentTime: o fogo começa ~5s, pouco
+    // depois (5.3s) ele começa a se dissolver no fogo e some junto com o fim
+    // do vídeo (6.5s). O timer abaixo é só rede de segurança (8s) caso o
+    // vídeo trave e não avance. Sem chama do site depois.
     easterEggTimer = window.setTimeout(() => {
       easterEgg.hidden = true;
       if (easterVideo) easterVideo.pause();
       if (easterCanvas) easterCanvas.style.opacity = "1";
       easterEggTimer = null;
-    }, 6500);
+    }, 8000);
   }
   function showOnRedMenu() {
     if (!onredPage) return;
@@ -550,8 +548,21 @@
         drawWalker();
         // Ovo de Segredos: desenha o MESMO vídeo do walker no canvas do
         // ovo (com o mesmo chroma key), só enquanto o ovo está visível.
+        // Saída em fade guiada pelo vídeo: a partir de 5.3s (fogo já
+        // começou ~5s) a opacidade cai linear até 0 aos 6.5s, junto com o
+        // fim do vídeo — ele se dissolve no fogo, sem baque. Aos 6.45s
+        // esconde de vez (o timer de 8s em showEasterEgg é só segurança).
         if (easterEgg && !easterEgg.hidden && easterVideo && easterCtx) {
           drawKeyedVideoEaster(easterVideo, easterCtx, easterCanvas.width, easterCanvas.height);
+          const easterTime = easterVideo.currentTime || 0;
+          if (easterCanvas) {
+            easterCanvas.style.opacity = easterTime >= 5.3 ? String(Math.max(0, 1 - (easterTime - 5.3) / 1.2)) : "1";
+          }
+          if (easterTime >= 6.45) {
+            easterEgg.hidden = true;
+            easterVideo.pause();
+            if (easterCanvas) easterCanvas.style.opacity = "1";
+          }
         }
         if (walkerVideo && walkerVideo.currentTime >= 9.95) {
           // Avanca a base pro proximo loop. No desktop, de vez em quando
