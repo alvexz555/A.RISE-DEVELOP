@@ -225,12 +225,12 @@
   // ABRE a sua seção como uma tela própria (nada de rolar a página),
   // e VOLTAR retorna ao menu — igual ao menu do jogo.
   // Easter egg do warko na aba SEGREDOS (do Júnior, 2026-12-07; refino
-  // 2026-12-10 18:30): ao entrar na seção, toca o vídeo do shh — o nosso
-  // warko aparece BEM GRANDÃO no meio da seção fazendo 🤫 e sai em fade
-  // suave, SEM FOGO (pedido do Júnior: o fogo ficou estranho). Vídeo v4:
-  // mesmo vídeo v3 (fundo PRETO PURO, pernas e pés inteiros), cortado
-  // antes do fogo do próprio vídeo (0-3.08s) + 3s segurando o quadro
-  // limpo do shh. Só uma vez por entrada na seção.
+  // 2026-12-10 18:35): ao entrar na seção, toca o vídeo do shh — o nosso
+  // warko aparece BEM GRANDÃO no meio da seção fazendo 🤫. O VÍDEO
+  // CONTINUA O MESMO (v3, fundo PRETO PURO, pernas e pés inteiros, com
+  // o fogo da própria animação). O que saiu foi SÓ o foguinho do site
+  // (.warko-flame) que aparecia depois da animação — ele era
+  // desnecessário. O ovo some aos 6.5s. Só uma vez por entrada.
   const easterEgg = document.querySelector("[data-onred-easter-egg]");
   const easterWarko = document.querySelector("[data-easter-warko]");
   const easterCanvas = document.querySelector("[data-easter-canvas]");
@@ -238,7 +238,6 @@
   const easterVideo = document.querySelector("[data-easter-video]");
   let easterEggShown = false;
   let easterEggTimer = null;
-  let easterFadeTimer = null;
   // Tira o preto do video quadro a quadro (chroma key): o preto vira
   // transparencia de verdade, nao mistura. O oculos escuro fica, porque
   // a lente tem vermelho/laranja bem acima do limiar do preto. Usado pelo
@@ -265,19 +264,14 @@
     if (easterCanvas) easterCanvas.style.opacity = "1";
     easterEgg.hidden = false;
     if (easterEggTimer !== null) window.clearTimeout(easterEggTimer);
-    if (easterFadeTimer !== null) window.clearTimeout(easterFadeTimer);
-    // Saída sem fogo (pedido do Júnior, 2026-12-10): aos 5.4s o canvas
-    // some em fade suave; aos 6.2s o ovo some de vez.
-    easterFadeTimer = window.setTimeout(() => {
-      if (easterCanvas) easterCanvas.style.opacity = "0";
-      easterFadeTimer = null;
-    }, 5400);
+    // O vídeo toca inteiro (com o fogo da própria animação) e o ovo
+    // some aos 6.5s. Sem chama do site depois (removida a pedido).
     easterEggTimer = window.setTimeout(() => {
       easterEgg.hidden = true;
       if (easterVideo) easterVideo.pause();
       if (easterCanvas) easterCanvas.style.opacity = "1";
       easterEggTimer = null;
-    }, 6200);
+    }, 6500);
   }
   function showOnRedMenu() {
     if (!onredPage) return;
