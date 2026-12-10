@@ -696,7 +696,15 @@
       window.requestAnimationFrame(moveSitter);
     }
 
-    showScreen("intro");
+    if (window.location.hash === "#design") {
+      openPortfolio();
+      window.requestAnimationFrame(() => {
+        const designSection = document.getElementById("design");
+        if (designSection) designSection.scrollIntoView({ behavior: "instant", block: "start" });
+      });
+    } else {
+      showScreen("intro");
+    }
     console.info("[A.RISE] Experiência Pix inicializada.");
   }
 
