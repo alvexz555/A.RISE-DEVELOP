@@ -225,22 +225,20 @@
   // ABRE a sua seção como uma tela própria (nada de rolar a página),
   // e VOLTAR retorna ao menu — igual ao menu do jogo.
   // Easter egg do warko na aba SEGREDOS (do Júnior, 2026-12-07; refino
-  // 2026-12-10 17:55): ao entrar na seção, toca o VÍDEO NOVO do shh —
-  // o nosso warko aparece BEM GRANDÃO no meio da seção fazendo 🤫 e sai
-  // engolido pelo fogo, com a MESMA chama do walker (.warko-flame).
-  // Vídeo v3 gerado do warko real com fundo PRETO PURO (6.5s, 384x456):
-  // sem colorkey de branco, então os brilhos claros dele não viram
-  // transparência; pernas e pés aparecem inteiros, com margem.
-  // Só uma vez por entrada na seção.
+  // 2026-12-10 18:30): ao entrar na seção, toca o vídeo do shh — o nosso
+  // warko aparece BEM GRANDÃO no meio da seção fazendo 🤫 e sai em fade
+  // suave, SEM FOGO (pedido do Júnior: o fogo ficou estranho). Vídeo v4:
+  // mesmo vídeo v3 (fundo PRETO PURO, pernas e pés inteiros), cortado
+  // antes do fogo do próprio vídeo (0-3.08s) + 3s segurando o quadro
+  // limpo do shh. Só uma vez por entrada na seção.
   const easterEgg = document.querySelector("[data-onred-easter-egg]");
   const easterWarko = document.querySelector("[data-easter-warko]");
   const easterCanvas = document.querySelector("[data-easter-canvas]");
   const easterCtx = easterCanvas ? easterCanvas.getContext("2d", { willReadFrequently: true }) : null;
   const easterVideo = document.querySelector("[data-easter-video]");
-  const easterFlame = document.querySelector("[data-easter-flame]");
   let easterEggShown = false;
   let easterEggTimer = null;
-  let easterFlameTimer = null;
+  let easterFadeTimer = null;
   // Tira o preto do video quadro a quadro (chroma key): o preto vira
   // transparencia de verdade, nao mistura. O oculos escuro fica, porque
   // a lente tem vermelho/laranja bem acima do limiar do preto. Usado pelo
@@ -265,27 +263,21 @@
       easterVideo.play().catch(() => {});
     }
     if (easterCanvas) easterCanvas.style.opacity = "1";
-    if (easterFlame) { easterFlame.style.opacity = "0"; easterFlame.style.transform = ""; }
     easterEgg.hidden = false;
     if (easterEggTimer !== null) window.clearTimeout(easterEggTimer);
-    if (easterFlameTimer !== null) window.clearTimeout(easterFlameTimer);
-    // Saída em fogo (a mesma chama do walker): aos 5.3s a chama cresce
-    // (1.6x) e o canvas some; aos 6.5s o ovo some de vez.
-    easterFlameTimer = window.setTimeout(() => {
+    if (easterFadeTimer !== null) window.clearTimeout(easterFadeTimer);
+    // Saída sem fogo (pedido do Júnior, 2026-12-10): aos 5.4s o canvas
+    // some em fade suave; aos 6.2s o ovo some de vez.
+    easterFadeTimer = window.setTimeout(() => {
       if (easterCanvas) easterCanvas.style.opacity = "0";
-      if (easterFlame) {
-        easterFlame.style.opacity = "1";
-        easterFlame.style.transform = "translateX(-50%) scale(1.15)";
-      }
-      easterFlameTimer = null;
-    }, 5300);
+      easterFadeTimer = null;
+    }, 5400);
     easterEggTimer = window.setTimeout(() => {
       easterEgg.hidden = true;
       if (easterVideo) easterVideo.pause();
       if (easterCanvas) easterCanvas.style.opacity = "1";
-      if (easterFlame) { easterFlame.style.opacity = "0"; easterFlame.style.transform = ""; }
       easterEggTimer = null;
-    }, 6500);
+    }, 6200);
   }
   function showOnRedMenu() {
     if (!onredPage) return;
