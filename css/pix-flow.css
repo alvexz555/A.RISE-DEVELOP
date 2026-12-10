@@ -1189,6 +1189,10 @@
   border: 1px solid var(--border);
   background: linear-gradient(135deg, #151316, #101012 65%);
 }
+.design-feature + .design-feature { margin-top: 18px; }
+.product-feature h3 { margin-top: 12px; }
+.product-feature h3 span { color: var(--accent); }
+.product-feature p:not(.design-kicker) { max-width: 680px; }
 .design-feature h3 { margin: 12px 0 16px; }
 .design-feature p:not(.design-kicker) {
   max-width: 620px;
