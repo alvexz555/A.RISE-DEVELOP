@@ -225,7 +225,7 @@
   // ABRE a sua seção como uma tela própria (nada de rolar a página),
   // e VOLTAR retorna ao menu — igual ao menu do jogo.
   // Easter egg do warko na aba SEGREDOS (do Júnior, 2026-12-07; refino
-  // 2026-12-10 19:00): ao entrar na seção, toca o vídeo do shh — o nosso
+  // 2026-12-10 19:10, fix transparência): ao entrar na seção, toca o vídeo do shh — o nosso
   // warko aparece no meio da seção fazendo 🤫, com o fogo da própria
   // animação. ATENÇÃO: o vídeo que estava no ar tinha as pernas cortadas
   // na origem — o "restaura vídeo" do outro chat usou um vídeo com zoom
@@ -254,6 +254,25 @@
       const m = Math.max(d[i], d[i + 1], d[i + 2]);
       if (m < 28) d[i + 3] = 0;
       else if (m < 65) d[i + 3] = Math.round((m - 28) / 37 * 255);
+    }
+    ctx.putImageData(frame, 0, 0);
+  }
+  // Ovo de Segredos: chroma key APERTADO, só pro ovo (o walker continua
+  // com o de cima, sem mexer nele). O fundo do vídeo do ovo é preto PURO
+  // (0, medido quadro a quadro), mas as sombras escuras do warko (braços,
+  // barriga, pernas) têm brilho 26-70 — com o limiar 28/65 elas viravam
+  // semitransparentes e o texto da lista aparecia ATRAVÉS dele. Aqui só
+  // o preto puro some (m<=6) e a borda amacia até 20; a partir de 20 o
+  // warko fica 100% sólido, sombra escura e lente do óculos incluídas.
+  function drawKeyedVideoEaster(video, ctx, w, h) {
+    if (!video || !ctx || video.readyState < 2) return;
+    ctx.drawImage(video, 0, 0, w, h);
+    const frame = ctx.getImageData(0, 0, w, h);
+    const d = frame.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const m = Math.max(d[i], d[i + 1], d[i + 2]);
+      if (m <= 6) d[i + 3] = 0;
+      else if (m < 20) d[i + 3] = Math.round((m - 6) / 14 * 255);
     }
     ctx.putImageData(frame, 0, 0);
   }
@@ -524,7 +543,7 @@
         // Ovo de Segredos: desenha o MESMO vídeo do walker no canvas do
         // ovo (com o mesmo chroma key), só enquanto o ovo está visível.
         if (easterEgg && !easterEgg.hidden && easterVideo && easterCtx) {
-          drawKeyedVideo(easterVideo, easterCtx, easterCanvas.width, easterCanvas.height);
+          drawKeyedVideoEaster(easterVideo, easterCtx, easterCanvas.width, easterCanvas.height);
         }
         if (walkerVideo && walkerVideo.currentTime >= 9.95) {
           // Avanca a base pro proximo loop. No desktop, de vez em quando
